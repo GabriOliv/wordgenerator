@@ -1,0 +1,648 @@
+/* Page layout on top of the Dossier components. Unlayered, so it wins over the dossier.* layers. */
+
+/* Dossier's base.css gives void a dark color-scheme; paper keeps the light one. */
+:root[data-theme="paper"] {
+  color-scheme: light;
+}
+
+html {
+  background: var(--ds-paper);
+  scrollbar-color: var(--ds-ink-muted) var(--ds-paper);
+}
+
+::selection {
+  background: var(--ds-signal);
+  color: var(--ds-on-signal);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --toast-room: space under the last controls, so they can scroll clear of an open copy toast. */
+.app {
+  --toast-room: 6rem;
+  box-sizing: border-box;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--ds-space-6) var(--ds-space-6) calc(var(--ds-space-8) + var(--toast-room));
+}
+
+/* ## Header: the band with the promise, then About on one bar */
+
+/* The promise is the first sentence a visitor reads: a sentence in ink, from the left, not a muted file label. */
+.site-header .ds-header-meta {
+  align-items: flex-start;
+}
+
+.site-header .ds-header-meta .ds-spacer {
+  display: none;
+}
+
+/* The signal square sits on the first line when the sentence wraps. */
+.site-header .ds-header-meta .ds-index {
+  margin-top: 5px;
+}
+
+.site-header .ds-header-metatext {
+  font-family: var(--ds-font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: pretty;
+  color: var(--ds-ink);
+}
+
+.site-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--ds-space-6);
+}
+
+.site-theme .ds-fc-row {
+  min-height: 44px;
+  align-items: center;
+}
+
+/* The version and its update button sit left of the theme switch; the button wraps under on narrow phones. */
+.site-tools {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: var(--ds-space-4);
+}
+
+.site-version {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: var(--ds-space-3);
+  min-height: 44px;
+  color: var(--ds-ink-muted);
+}
+
+.site-update {
+  min-height: 44px;
+}
+
+/* ## Update dialog: the dialog never scrolls; its body takes what the head and foot leave, and the list scrolls in it. */
+.update.ds-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.update .ds-dialog-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.update .ds-dialog-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.update-changes {
+  min-height: 0;
+  overflow-y: auto;
+  border-top: var(--ds-stroke-hair) solid var(--ds-rule-soft);
+  border-bottom: var(--ds-stroke-hair) solid var(--ds-rule-soft);
+}
+
+.update-changes section {
+  padding-block: var(--ds-space-3);
+}
+
+.update-head {
+  margin: 0 0 var(--ds-space-2);
+}
+
+.update-changes ul {
+  display: grid;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding-inline-start: var(--ds-space-5);
+  list-style: square;
+}
+
+/* The audit note takes its own row over the buttons. */
+.update-audit {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ds-ink-muted);
+}
+
+/* The meta row above already draws the rule; the bar draws the one under About and the switch. */
+.site-bar {
+  border-bottom: var(--ds-stroke-hair) solid var(--ds-rule-soft);
+}
+
+.site-about,
+.site-about .ds-accordion-item {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.about {
+  display: grid;
+  gap: var(--ds-space-3);
+  max-width: 68ch;
+}
+
+.about p {
+  margin: 0;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-links .ds-link {
+  text-underline-offset: 0.2em;
+}
+
+/* ## How it works popup: numbered steps; long values wrap inside the popup */
+.howto-steps {
+  display: grid;
+  gap: var(--ds-space-4);
+  margin: 0;
+  padding-left: var(--ds-space-6);
+}
+
+.howto-steps > li {
+  display: grid;
+  gap: var(--ds-space-2);
+}
+
+.howto-steps > li::marker {
+  color: var(--ds-signal);
+  font-family: var(--ds-font-mono);
+}
+
+.howto-steps p {
+  margin: 0;
+}
+
+.howto-head {
+  margin: 0;
+  color: var(--ds-ink);
+  text-transform: uppercase;
+}
+
+.howto code {
+  font-family: var(--ds-font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* ## How it works diagrams: the Dossier diagram style (assets/diagramas), drawn 1:1 */
+.howto-figure {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.dg-dot {
+  fill: var(--ds-rule-soft);
+}
+
+.dg-node {
+  fill: var(--ds-panel);
+  stroke: var(--ds-ink);
+  stroke-width: var(--ds-stroke-hair);
+}
+
+.dg-hit {
+  fill: var(--ds-signal-tint);
+  stroke: var(--ds-signal);
+  stroke-width: var(--ds-stroke-hair);
+}
+
+.dg-line {
+  fill: none;
+  stroke: var(--ds-ink);
+  stroke-width: var(--ds-stroke-hair);
+}
+
+.dg-signal-line {
+  stroke: var(--ds-signal);
+}
+
+.dg-ptr {
+  fill: var(--ds-ink);
+}
+
+.dg-cell {
+  fill: var(--ds-rule-soft);
+}
+
+.dg-cell.dg-on {
+  fill: var(--ds-signal);
+}
+
+.dg-datum,
+.dg-label,
+.dg-glyph {
+  font-family: var(--ds-font-mono);
+  fill: var(--ds-ink);
+}
+
+.dg-datum {
+  font-size: 13px;
+}
+
+.dg-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dg-glyph {
+  font-size: 11px;
+}
+
+.dg .dg-muted {
+  fill: var(--ds-ink-muted);
+}
+
+.dg .dg-signal {
+  fill: var(--ds-signal);
+  font-weight: 500;
+}
+
+/* Each diagram draws once as it comes into view: lines traced, nodes in sequence, the highlight last.
+   The default state is the finished drawing; until the diagram is on screen its animations hold their first frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .dg {
+    --dg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dg .dg-in {
+    animation: dg-in 220ms var(--dg-ease) var(--d, 0ms) backwards;
+  }
+
+  .dg .dg-draw {
+    stroke-dasharray: 1;
+    animation: dg-draw 200ms var(--dg-ease) var(--d, 0ms) backwards;
+  }
+
+  .dg .dg-scan {
+    /* The steps() timing comes inline: one step per cell up to the byte's character. */
+    animation: dg-scan 300ms var(--d, 0ms) backwards;
+  }
+
+  .dg .dg-mark {
+    animation: dg-mark 160ms var(--dg-ease) var(--d, 0ms) backwards;
+  }
+
+  .dg .dg-grow {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: dg-grow 240ms var(--dg-ease) var(--d, 0ms) backwards;
+  }
+
+  .dg .dg-grow-end {
+    transform-origin: right center;
+  }
+
+  .dg-wait :is(.dg-in, .dg-draw, .dg-scan, .dg-mark, .dg-grow) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes dg-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes dg-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes dg-scan {
+  from {
+    transform: translateX(var(--from, 0));
+  }
+}
+
+@keyframes dg-mark {
+  from {
+    fill: var(--ds-ink-muted);
+  }
+}
+
+@keyframes dg-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ## Copy toast: on wide screens it sits inside the title band, clear of every control */
+@media (min-width: 1200px) {
+  .ds-toaster {
+    inset: calc(var(--ds-space-6) + var(--ds-space-4))
+      max(calc(var(--ds-space-6) + var(--ds-space-4)), calc((100vw - 1240px) / 2 + var(--ds-space-6) + var(--ds-space-4)))
+      auto auto;
+  }
+}
+
+/* ## Sheet: one column, two from 1024 px */
+.sheet {
+  display: grid;
+  gap: var(--ds-space-8);
+  margin-top: var(--ds-space-8);
+}
+
+.sheet-col {
+  display: grid;
+  gap: var(--ds-space-8);
+  align-content: start;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .sheet {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--ds-space-12);
+  }
+  .sheet-error {
+    grid-column: 1 / -1;
+  }
+}
+
+.sheet .ds-textfield,
+.sheet .ds-fc {
+  max-width: none;
+}
+
+.sheet input {
+  caret-color: var(--ds-signal);
+}
+
+.sheet-head {
+  display: flex;
+  gap: var(--ds-space-3);
+  margin: 0 0 var(--ds-space-3);
+  padding-bottom: var(--ds-space-2);
+  border-bottom: var(--ds-stroke-hair) solid var(--ds-rule);
+  color: var(--ds-ink);
+  text-transform: uppercase;
+}
+
+.sheet-idx {
+  color: var(--ds-signal);
+}
+
+/* ## 01 Input */
+.input-grid {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.keyword-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: var(--ds-space-2);
+}
+
+.mode-row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: end;
+  gap: var(--ds-space-4);
+}
+
+.mode-row .ds-fc-row,
+.custom-pos .ds-fc-row {
+  min-height: 40px;
+  align-items: center;
+}
+
+/* The row wraps only when the three buttons do not fit. */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+/* Each button grows to fill its line, so a wrapped Clear all spans the row instead of sitting half-width. */
+.action-row > * {
+  flex: 1 1 auto;
+}
+
+/* ## 02 and 03: output reading and cut ruler */
+
+/* The readout shares the head's line, on the right, so it adds no height. */
+.sheet-section {
+  position: relative;
+}
+
+.reading-meta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  color: var(--ds-ink-muted);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.reading-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-3);
+}
+
+.reading-field .ds-tf-input,
+.custom-size .ds-tf-input {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* An icon and its text, a gap apart. */
+.copy-btn,
+.eye-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+}
+
+.ruler-row {
+  display: grid;
+  grid-template-columns: 3.5rem repeat(5, minmax(0, 1fr));
+}
+
+.ruler-label {
+  align-self: center;
+  color: var(--ds-ink-muted);
+  text-transform: uppercase;
+}
+
+.ruler-cell {
+  min-width: 0;
+  padding: 0 var(--ds-space-2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  /* "05x" reads as a count: keep the lowercase x. */
+  text-transform: none;
+}
+
+.ruler-cell + .ruler-cell {
+  border-left-width: 0;
+}
+
+.ruler-row + .ruler-row .ruler-cell {
+  border-top-width: 0;
+}
+
+.ruler-cell:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+/* Empty reading: its copies stay clickable (they copy nothing) but step back until there is something to copy. */
+.sheet-section[data-empty] .copy-btn {
+  color: var(--ds-ink-muted);
+  border-color: var(--ds-rule-soft);
+}
+
+/* Copy feedback: the copied button turns signal for 1500 ms, a failed one shows the error colour. */
+.copy-btn[data-result="ok"] {
+  background: var(--ds-signal-tint);
+}
+
+.copy-btn[data-result="ok"] .ds-icon {
+  color: var(--ds-signal);
+}
+
+.copy-btn[data-result="fail"] .ds-icon {
+  color: var(--ds-contrast-error);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy-btn {
+    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* ## 04 Custom cut */
+.custom {
+  display: grid;
+  grid-template-columns: 7rem auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--ds-space-4);
+}
+
+.custom-pos {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  column-gap: var(--ds-space-4);
+}
+
+.custom-copies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ds-space-2);
+}
+
+/* The band title keeps whole words below 640 px. */
+@media (max-width: 639px) {
+  .ds-header-band .ds-header-title {
+    font-size: clamp(32px, 12vw, 64px);
+  }
+
+  /* The custom copies take their own row: beside Cut from they run past the edge near 500 px. */
+  .custom {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .custom-copies {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ## Phones */
+@media (max-width: 480px) {
+  .app {
+    padding: var(--ds-space-4) var(--ds-space-4) calc(var(--ds-space-8) + var(--toast-room));
+  }
+
+  .sheet,
+  .sheet-col {
+    gap: var(--ds-space-6);
+  }
+
+  .sheet {
+    margin-top: var(--ds-space-6);
+  }
+
+  .ruler-row {
+    grid-template-columns: 3rem repeat(5, minmax(0, 1fr));
+  }
+
+  .ruler-cell .ds-icon {
+    display: none;
+  }
+}
+
+/* ## Touch: 44 px targets on phones and on any coarse pointer, whatever the width */
+@media (max-width: 480px), (pointer: coarse) {
+  .sheet .ds-btn,
+  .about .ds-btn,
+  .sheet .ds-tf-input,
+  .sheet .ds-select-input,
+  .mode-row .ds-fc-row,
+  .custom-pos .ds-fc-row {
+    min-height: 44px;
+  }
+
+  .about-links .ds-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The toast's and the popup's close buttons are touch targets too. */
+  .ds-toast .ds-btn.ds-btn-icon,
+  .howto .ds-btn.ds-btn-icon {
+    width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* On a phone the popup gives its width to the steps: the 232 px diagrams need it. */
+@media (max-width: 480px) {
+  .howto .ds-dialog-box {
+    padding: var(--ds-space-4);
+  }
+
+  .howto-steps {
+    padding-left: var(--ds-space-4);
+  }
+}
