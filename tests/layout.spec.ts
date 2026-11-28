@@ -131,8 +131,8 @@ test("LAY-03 controls are at least 44x44 on phones", async ({ page }) => {
           }),
       );
       const where = `${viewport.width} ${state}`;
-      // The 28 buttons, 5 text fields, the Version select, the symbols switch and the two radios.
-      expect(boxes.length, where).toBeGreaterThanOrEqual(state === "copied" ? 38 : 37);
+      // The 27 buttons, 5 text fields, the Version select, the symbols switch and the two radios.
+      expect(boxes.length, where).toBeGreaterThanOrEqual(state === "copied" ? 37 : 36);
       // Open About adds its four links to the measured controls.
       if (state === "about") expect(boxes.filter((b) => b.tag === "A").length, where).toBeGreaterThanOrEqual(4);
       expect(boxes.filter((b) => b.width < 44 || b.height < 44), where).toEqual([]);
@@ -239,4 +239,36 @@ test("LAY-06 no horizontal scroll from 320 to 1440", async ({ page }) => {
   }
   expect(widths).toHaveLength(225);
   expect(failures, failures.join("\n")).toEqual([]);
+});
+
+test("LAY-07 open About uses the full width on narrow screens", async ({ page }) => {
+  await open(page, { width: 320, height: 800 });
+  const summary = page.locator("summary", { hasText: /^About$/ });
+  await summary.click();
+  // Up to 600 px: past that the text stops at its 68ch measure.
+  for (let width = 320; width <= 600; width += 5) {
+    await page.setViewportSize({ width, height: 800 });
+    const [bar, text, label, tools] = await Promise.all(
+      [page.locator(".site-bar"), page.locator(".about"), summary, page.locator(".site-tools")].map(async (l) => (await l.boundingBox())!),
+    );
+    // Only the 32 px indent of the accordion is taken from the text.
+    expect(text.width, `${width}`).toBeGreaterThanOrEqual(bar.width - 32);
+    // The tools share the summary's line: right of the label, above the text.
+    expect(label.x + label.width, `${width}`).toBeLessThanOrEqual(tools.x);
+    expect(tools.y + tools.height, `${width}`).toBeLessThanOrEqual(text.y);
+  }
+});
+
+test("LAY-08 Show passwords and Clear all sit side by side, with no Generate", async ({ page }) => {
+  await open(page, { width: 320, height: 800 });
+  await expect(page.getByRole("button", { name: /generate/i })).toHaveCount(0);
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const [show, clear] = await Promise.all(
+      ["Show passwords", "Clear all"].map(async (name) => (await page.getByRole("button", { name, exact: true }).boundingBox())!),
+    );
+    expect(clear.y, `${width}`).toBe(show.y);
+    expect(clear.x, `${width}`).toBeGreaterThan(show.x + show.width);
+    expect(clear.x + clear.width, `${width}`).toBeLessThanOrEqual(width);
+  }
 });

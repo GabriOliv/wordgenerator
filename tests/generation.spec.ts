@@ -5,34 +5,9 @@ import { join } from "node:path";
 
 const hex = (algo: string, text: string) => createHash(algo).update(text, "utf8").digest("hex");
 
-test("GEN-02 Generate shows the same outputs as typing", async ({ page }) => {
-  const CLASSES = ["abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789", "!@#$%&*-_=+?"];
-  const symbols = (algo: string, text: string) =>
-    [...createHash(algo).update(text, "utf8").digest()].map((b, i) => CLASSES[i % 4][b % CLASSES[i % 4].length]).join("");
-  for (const [version, toggle] of [["0", false], ["7", true]] as const) {
-    await page.goto("/");
-    await page.locator("#keyword").fill("abc");
-    await page.getByLabel("Version").selectOption(version);
-    await page.getByLabel("Alphanumeric + symbols").setChecked(toggle);
-    const input = version === "0" ? "abc" : `${version}abc`;
-    const encode = toggle ? symbols : hex;
-    // What typing shows:
-    await expect(page.locator("#output_password_256")).toHaveValue(encode("sha256", input));
-    // Blank the outputs so only Generate can fill them again.
-    await page.evaluate(() => {
-      (document.getElementById("output_password_256") as HTMLInputElement).value = "";
-      (document.getElementById("output_password_512") as HTMLInputElement).value = "";
-    });
-    await page.getByRole("button", { name: "Generate" }).click();
-    await expect(page.locator("#output_password_256")).toHaveValue(encode("sha256", input));
-    await expect(page.locator("#output_password_512")).toHaveValue(encode("sha512", input));
-  }
-});
-
 test("GEN-03 hex outputs equal SHA of the keyword", async ({ page }) => {
   await page.goto("/");
   await page.locator("#keyword").fill("correct horse");
-  await page.getByRole("button", { name: "Generate" }).click();
   await expect(page.locator("#output_password_256")).toHaveValue(hex("sha256", "correct horse"));
   await expect(page.locator("#output_password_512")).toHaveValue(hex("sha512", "correct horse"));
 });
@@ -50,7 +25,6 @@ test("RMV-01 hashes come from crypto.subtle without hashes.js", async ({ page })
   page.on("request", (r) => requested.push(r.url()));
   await page.goto("/");
   await page.locator("#keyword").fill("abc");
-  await page.getByRole("button", { name: "Generate" }).click();
   await expect(page.locator("#output_password_256")).toHaveValue(hex("sha256", "abc"));
   expect(await page.evaluate(() => (window as any).__digestCalls)).toBeGreaterThanOrEqual(2);
   expect(await page.evaluate(() => typeof (window as any).Hashes)).toBe("undefined");
@@ -99,9 +73,6 @@ test("GEN-04 empty keyword leaves outputs empty", async ({ page }) => {
   await page.locator("#keyword").fill("abc");
   await expect(page.locator("#output_password_256")).toHaveValue(hex("sha256", "abc"));
   await page.locator("#keyword").fill("");
-  await expect(page.locator("#output_password_256")).toHaveValue("");
-  await expect(page.locator("#output_password_512")).toHaveValue("");
-  await page.getByRole("button", { name: "Generate" }).click();
   await expect(page.locator("#output_password_256")).toHaveValue("");
   await expect(page.locator("#output_password_512")).toHaveValue("");
 });
@@ -160,7 +131,6 @@ test("GEN-07 nothing is stored or sent", async ({ page }) => {
   const requested: string[] = [];
   page.on("request", (r) => requested.push(r.url()));
   await page.locator("#keyword").pressSequentially("abc");
-  await page.getByRole("button", { name: "Generate" }).click();
   await expect(page.locator("#output_password_256")).toHaveValue(hex("sha256", "abc"));
   await page.waitForTimeout(300);
   expect(requested).toEqual([]);

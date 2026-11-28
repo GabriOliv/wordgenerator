@@ -30,7 +30,7 @@ export function App() {
   // Why the outputs are empty, shown in their place.
   const why = !available() ? "Needs HTTPS" : mismatch ? "Confirm must match the keyword" : "Type a keyword";
 
-  // ## Generate (also runs on every input)
+  // ## Generate on every input
   //    Only the latest call writes the outputs: a slower, older digest is dropped.
   const generation = useRef(0);
   const generate = useCallback(async () => {
@@ -40,8 +40,7 @@ export function App() {
       out = { ...(await derive(keyword, Number(version), symbols)), version: Number(version), symbols };
     }
     if (seq !== generation.current) return;
-    // A new object every time, so Generate rewrites the fields even when the values did not change.
-    setOutputs({ ...out });
+    setOutputs(out);
   }, [keyword, mismatch, version, symbols]);
 
   useEffect(() => {
@@ -88,7 +87,6 @@ export function App() {
             onVersion={setVersion}
             onSymbols={setSymbols}
             onClearKey={clearKey}
-            onGenerate={() => void generate()}
             onClearAll={clearAll}
             shown={shown}
             onShown={setShown}

@@ -56,8 +56,6 @@ test("KEY-06 mismatched confirmation blocks outputs", async ({ page }) => {
   await expect(page.getByText("Keywords do not match")).toBeVisible();
   await expect(page.locator("#output_password_256")).toHaveValue("");
   await expect(page.locator("#output_password_512")).toHaveValue("");
-  await page.getByRole("button", { name: "Generate" }).click();
-  await expect(page.locator("#output_password_256")).toHaveValue("");
 });
 
 test("KEY-07 matching confirmation generates", async ({ page }) => {

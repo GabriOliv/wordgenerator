@@ -4,7 +4,6 @@ const SIZES = [5, 10, 15, 20, 25];
 const NAMED_BUTTONS = [
   "Show keyword",
   "Clear Keyword Input",
-  "Generate Button",
   "Clear all",
   "Copy Hash SHA 256 all characters",
   "Copy Hash SHA 512 all characters",
@@ -36,7 +35,7 @@ test("UI-01 controls are Dossier components", async ({ page }) => {
     await expect(page.locator("fieldset.ds-radios").getByLabel(name, { exact: true }), name).toHaveCount(1);
   }
   // Every action and copy is a Dossier Button.
-  expect(NAMED_BUTTONS).toHaveLength(28);
+  expect(NAMED_BUTTONS).toHaveLength(27);
   for (const name of NAMED_BUTTONS) {
     await expect(page.getByRole("button", { name, exact: true }), name).toHaveClass(/\bds-btn\b/);
   }
