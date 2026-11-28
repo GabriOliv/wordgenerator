@@ -60,11 +60,13 @@ html {
   color: var(--ds-ink);
 }
 
+/* About spans the whole bar, so its text gets the full width; the tools sit over the end of its first line.
+   The first column's floor keeps them off the About label. */
 .site-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(5rem, 1fr) auto;
   align-items: start;
-  column-gap: var(--ds-space-6);
+  column-gap: var(--ds-space-3);
 }
 
 .site-theme .ds-fc-row {
@@ -72,10 +74,22 @@ html {
   align-items: center;
 }
 
-/* The version and its update button sit left of the theme switch; the button wraps under on narrow phones. */
+.site-about {
+  grid-area: 1 / 1 / 2 / -1;
+}
+
+/* Only the label toggles: the rest of the line belongs to the tools. */
+.site-about .ds-accordion-summary {
+  width: max-content;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* The version and its update button sit left of the theme switch, on one line so they stay off the About text. */
 .site-tools {
+  grid-area: 1 / 2;
+  position: relative;
   display: flex;
-  flex-wrap: wrap-reverse;
   justify-content: flex-end;
   align-items: center;
   column-gap: var(--ds-space-4);
@@ -440,14 +454,12 @@ html {
   align-items: center;
 }
 
-/* The row wraps only when the three buttons do not fit. */
 .action-row {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--ds-space-2);
 }
 
-/* Each button grows to fill its line, so a wrapped Clear all spans the row instead of sitting half-width. */
+/* The two buttons share the whole row. */
 .action-row > * {
   flex: 1 1 auto;
 }
@@ -584,6 +596,18 @@ html {
 
   .custom-copies {
     grid-column: 1 / -1;
+  }
+}
+
+/* With an update on offer the tools wrap on narrow screens: they take their own row over About. */
+@media (max-width: 639px) {
+  .site-bar:has(.site-update) .site-tools {
+    grid-area: 1 / 1 / auto / -1;
+    flex-wrap: wrap-reverse;
+  }
+
+  .site-bar:has(.site-update) .site-about {
+    grid-row: 2;
   }
 }
 

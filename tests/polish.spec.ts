@@ -124,12 +124,8 @@ test("POL-09 mismatch message appears inside a standing polite live region", asy
   expect(await message.evaluate((el) => el.closest('[aria-live="polite"]') === (window as any).__live)).toBe(true);
 });
 
-test("POL-10 Generate is an outline button, not the primary action", async ({ page }) => {
+test("POL-10 no button takes the signal fill", async ({ page }) => {
   await page.goto("/");
-  // Typing already generates: Generate repeats it, so it does not take the signal fill.
-  const generate = page.getByRole("button", { name: "Generate Button", exact: true });
-  await expect(generate).toHaveClass(/\bds-btn-outline\b/);
-  await expect(generate).not.toHaveClass(/\bds-btn-solid\b/);
   await expect(page.locator(".sheet .ds-btn-solid")).toHaveCount(0);
 });
 

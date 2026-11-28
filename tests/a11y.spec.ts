@@ -109,7 +109,6 @@ const ORDER = [
   "Confirm",
   "Version",
   "Alphanumeric + symbols",
-  "Generate Button",
   "Clear all",
   "Hash SHA-256 Output Field",
   "Copy Hash SHA 256 all characters",
@@ -164,8 +163,8 @@ test("A11Y-03 every button name holds its visible text", async ({ page }) => {
       return { visible, name: norm(b.getAttribute("aria-label") ?? visible) };
     }),
   );
-  // 4 input actions, the About summary, 2 × (Copy + 10 cuts), 2 custom copies.
-  expect(rows.filter((r) => r.visible !== "").length).toBeGreaterThanOrEqual(29);
+  // 3 input actions, the About summary, 2 × (Copy + 10 cuts), 2 custom copies.
+  expect(rows.filter((r) => r.visible !== "").length).toBeGreaterThanOrEqual(28);
   for (const { visible, name } of rows) expect(name, `visible "${visible}"`).toContain(visible);
   expect(rows).toContainEqual({ visible: "05x", name: "copy sha-256 first 05x" });
   expect(rows).toContainEqual({ visible: "clear all", name: "clear all" });

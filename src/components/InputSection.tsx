@@ -15,7 +15,6 @@ type Props = {
   onVersion: (value: string) => void;
   onSymbols: (value: boolean) => void;
   onClearKey: () => void;
-  onGenerate: () => void;
   onClearAll: () => void;
   // Both outputs shown as text.
   shown: boolean;
@@ -81,9 +80,6 @@ export function InputSection(props: Props) {
           />
         </div>
         <div className="action-row">
-          <Button aria-label="Generate Button" onClick={props.onGenerate}>
-            Generate
-          </Button>
           <Button className="eye-btn" aria-pressed={props.shown} onClick={() => props.onShown(!props.shown)}>
             <EyeIcon shown={props.shown} />
             Show passwords
