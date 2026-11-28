@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <!-- Paper ground, full bleed. Colours from the Dossier paper tokens. -->
+  <rect width="24" height="24" fill="#f4f4f1"/>
+  <!-- Key: square bow, shaft and two teeth, in the Dossier 1-unit square-capped stroke. -->
+  <path d="M3.5 8.5H9.5V14.5H3.5Z M9.5 11.5H20.5V15.5 M17.5 11.5V14.5" fill="none" stroke="#0b0c0e" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- The index square, in signal. -->
+  <rect x="5.5" y="10.5" width="2" height="2" fill="#002fa7"/>
+</svg>
